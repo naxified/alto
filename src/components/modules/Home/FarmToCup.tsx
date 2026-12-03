@@ -21,10 +21,10 @@ export function FarmToCup() {
           One harvest, four steps, no shortcuts. Every bag names the farm, the altitude and the day we roasted it.
         </p>
       </div>
-      <ol className="yf-grid yw">
+      <ol className="yf-grid yw" data-vp>
         {STEPS.map((s, i) => (
-          <li key={s.title} className="yf-c rv" style={vars({ "--d": `${i * 0.08}s` })}>
-            <img src={MEDIA[s.img]} alt={s.alt} loading="lazy" />
+          <li key={s.title} className="yf-c mx-unveil" data-in data-vp style={vars({ "--i": i })}>
+            <img className="mx-par" src={MEDIA[s.img]} alt={s.alt} loading="lazy" />
             <span className="yf-n yd">0{i + 1}</span>
             <div className="yf-cap">
               <h3 className="yd">{s.title}</h3>
