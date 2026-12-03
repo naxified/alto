@@ -134,3 +134,10 @@
   .plans-fan .plan:not(.feat) > * { opacity: calc(.35 + var(--f) * .65); }
 }
 @media (prefers-reduced-motion: reduce) { .plans-fan .plan { transform: none; } }
+
+/* journal: pointing at one guide pushes the others back out of focus */
+@media (hover: hover) and (pointer: fine) {
+  .yj-c { transition: filter .5s var(--ease), opacity .5s var(--ease), scale .6s var(--ease-out); }
+  .yj-grid:has(.yj-c:hover) .yj-c:not(:hover) { filter: blur(4px) saturate(.6); opacity: .55; scale: .96; }
+  .yj-c:hover { scale: 1.02; }
+}
