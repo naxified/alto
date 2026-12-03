@@ -5,6 +5,7 @@ import { WhyAltitude } from "@/components/modules/Home/WhyAltitude";
 import { FarmToCup } from "@/components/modules/Home/FarmToCup";
 import { Membership } from "@/components/modules/Home/Membership";
 import { MemberReviews } from "@/components/modules/Home/MemberReviews";
+import { Journal } from "@/components/modules/Home/Journal";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
       <FarmToCup />
       <Membership />
       <MemberReviews />
+      <Journal />
     </div>
   );
 }
