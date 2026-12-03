@@ -2,6 +2,7 @@ import { Torn } from "@/components/shared/Torn";
 import { vars } from "@/lib/cssVars";
 import { FloatingBeans } from "./FloatingBeans";
 import { HeroActions } from "./HeroActions";
+import { HeroProof } from "./HeroProof";
 import { HeroTrust } from "./HeroTrust";
 import { Topo } from "./Topo";
 
@@ -33,6 +34,7 @@ export function Hero() {
           <HeroActions />
         </div>
       </div>
+      <HeroProof />
       <Torn edge={0} />
     </section>
   );
