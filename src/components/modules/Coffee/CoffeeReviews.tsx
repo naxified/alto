@@ -1,4 +1,5 @@
 import { REVIEWS } from "@/data/coffeePage";
+import { Split } from "@/components/shared/Split";
 import { vars } from "@/lib/cssVars";
 import type { Coffee } from "@/types/coffee.types";
 
@@ -10,8 +11,11 @@ export function CoffeeReviews({ coffee: p }: { coffee: Coffee }) {
         <div className="shead">
           <div>
             <p className="ykick">Reviews</p>
-            <h2 id="rv-h" className="yd yp-h">
-              {p.rating.toFixed(1)} Out of 5. <em>Cup After Cup.</em>
+            <h2 id="rv-h" className="yd yp-h" data-in>
+              <Split text={`${p.rating.toFixed(1)} Out of 5.`} />{" "}
+              <em>
+                <Split text="Cup After Cup." from={4} />
+              </em>
             </h2>
           </div>
           <div className="shead-side">

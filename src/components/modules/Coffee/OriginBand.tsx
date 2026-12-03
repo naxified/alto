@@ -1,3 +1,4 @@
+import { Split, wordCount } from "@/components/shared/Split";
 import type { Coffee } from "@/types/coffee.types";
 
 /** A dark band with the farm facts: altitude, producer, region, variety, process and harvest. */
@@ -16,8 +17,11 @@ export function OriginBand({ coffee: p }: { coffee: Coffee }) {
         <div className="shead" style={{ marginBottom: 0 }}>
           <div>
             <p className="ykick ykick-l">The Origin</p>
-            <h2 id="fx-h" className="yd yp-h">
-              Where {p.name} <em>Comes From</em>
+            <h2 id="fx-h" className="yd yp-h" data-in>
+              <Split text={`Where ${p.name}`} />{" "}
+              <em>
+                <Split text="Comes From" from={wordCount(`Where ${p.name}`)} />
+              </em>
             </h2>
           </div>
           <div className="shead-side">
