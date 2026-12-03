@@ -5,6 +5,7 @@ import { COFFEE_BY_ID, COFFEES, isCoffeeId } from "@/data/coffees";
 import { Gallery } from "@/components/modules/Coffee/Gallery";
 import { BuyBox } from "@/components/modules/Coffee/BuyBox";
 import { OriginBand } from "@/components/modules/Coffee/OriginBand";
+import { BrewGuide } from "@/components/modules/Coffee/BrewGuide";
 
 export function generateStaticParams() {
   return COFFEES.map((c) => ({ id: c.id }));
@@ -40,6 +41,7 @@ export default async function CoffeePage({ params }: PageProps<"/coffee/[id]">) 
         </div>
       </div>
       <OriginBand coffee={p} />
+      <BrewGuide />
     </div>
   );
 }
