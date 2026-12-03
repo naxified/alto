@@ -73,6 +73,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const change = useCallback((key: string, delta: number) => setCart((c) => bumpLine(c, key, delta)), [setCart]);
   const remove = useCallback((key: string) => setCart((c) => removeLine(c, key)), [setCart]);
 
+  // Escape closes whichever panel is open, and the page behind it stops scrolling.
+  useEffect(() => {
+    if (!panel) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanel(null);
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [panel]);
+
   useEffect(() => {
     const t = timers.current;
     return () => {
