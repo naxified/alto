@@ -35,5 +35,5 @@
 
 /* why altitude photo */
 .ya-ph { border-radius: 36px; overflow: hidden; }
-.ya-ph > img { display: block; }
-@media (max-width: 760px) { .ya-ph { border-radius: 28px; } }
+.ya-ph > img { display: block; width: 100%; height: 740px; object-fit: cover; object-position: 50% 30%; }
+@media (max-width: 760px) { .ya-ph { border-radius: 28px; } .ya-ph > img { height: 460px; } }
