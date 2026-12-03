@@ -5,6 +5,7 @@ import { Icon } from "@/components/shared/Icon";
 import { POSTS } from "@/data/home";
 import { MEDIA } from "@/data/media";
 import { vars } from "@/lib/cssVars";
+import { Split } from "@/components/shared/Split";
 
 /** Three brew guides from the journal. */
 export function Journal() {
@@ -18,8 +19,11 @@ export function Journal() {
       <div className="yf-head yw">
         <div className="rv">
           <p className="ykick">Journal</p>
-          <h2 id="jr-h" className="yd yf-h">
-            Brew Like <em>a Roaster</em>
+          <h2 id="jr-h" className="yd yf-h" data-in>
+            <Split text="Brew Like" />{" "}
+            <em>
+              <Split text="a Roaster" from={2} />
+            </em>
           </h2>
         </div>
         <a className="ybtn ybtn-line rv" href="#" onClick={soon}>
