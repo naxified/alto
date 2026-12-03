@@ -12,6 +12,8 @@ type Panel = "cart" | "search" | "menu" | null;
 
 interface Store {
   cart: CartLine[];
+  /** False until the saved cart has been read from the browser. */
+  ready: boolean;
   count: number;
   subtotal: number;
   /** Goes up on every cart change so the header badge can bounce. */
@@ -32,6 +34,7 @@ const StoreContext = createContext<Store | null>(null);
 /** Cart, panels and toasts shared by every page. The cart lives in the browser so it survives a reload. */
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [cart, setCartState] = useState<CartLine[]>([]);
+  const [ready, setReady] = useState(false);
   const [bump, setBump] = useState(0);
   const [added, setAdded] = useState<CoffeeId | null>(null);
   const [panel, setPanel] = useState<Panel>(null);
@@ -62,6 +65,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     // Only keep lines for coffees that still exist.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (saved) setCartState(saved.filter((l) => l.id in COFFEE_BY_ID));
+    setReady(true);
   }, []);
 
   const setCart = useCallback((next: (c: CartLine[]) => CartLine[]) => {
@@ -115,8 +119,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<Store>(
-    () => ({ cart, count: cartCount(cart), subtotal: cartSubtotal(cart), bump, added, panel, open: setPanel, add, change, remove, toast, say }),
-    [cart, bump, added, panel, add, change, remove, toast, say],
+    () => ({ cart, ready, count: cartCount(cart), subtotal: cartSubtotal(cart), bump, added, panel, open: setPanel, add, change, remove, toast, say }),
+    [cart, ready, bump, added, panel, add, change, remove, toast, say],
   );
 
   return <StoreContext value={value}>{children}</StoreContext>;

@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { useStore } from "@/components/modules/Layout/StoreProvider";
-import { useHydrated } from "@/hooks/useHydrated";
 
 export function CheckoutView() {
-  const { count } = useStore();
-  const hydrated = useHydrated();
+  const { count, ready } = useStore();
 
   // The cart lives in the browser, so wait for it instead of flashing "empty".
-  if (!hydrated) return <div className="min-h-[60vh]" aria-busy="true" />;
+  if (!ready) return <div className="min-h-[60vh]" aria-busy="true" />;
 
   if (count === 0) {
     return (
