@@ -3,7 +3,7 @@
   --ink: #0C0D10; --ink-2: #4A4E57; --ink-3: #8A8E97; --line: #E2E4E8; --mist: #EEF0F2;
   --night: #0B0D11; --night-2: #151820; --night-line: rgba(255, 255, 255, .12);
   --blue: #2B4CFF; --blue-2: #1F3BE0; --glacier: #C5CAF4; --ok: #1E7A4E;
-  --serif: "Instrument Serif", "Times New Roman", serif; --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --serif: var(--font-instrument), "Times New Roman", serif; --sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
   --wrap: 1360px; --gut: 40px; --r: 18px; --r-lg: 28px;
   --ease: cubic-bezier(.22, .7, .15, 1); --ease-out: cubic-bezier(.16, 1, .3, 1);
   font-family: var(--sans); font-size: 16px; line-height: 1.6; color: var(--ink); background: #fff;
@@ -565,8 +565,8 @@
 .s-row:focus-within { border-bottom-color: var(--blue); box-shadow: 0 1px 0 var(--blue); }
 
 /* ==================== ALTO HOME v3: bold brand store ==================== */
-.y { --esp: #3D2319; --esp-2: #2A170F; --sun: #FFB61D; --paper: #F2F2F0; --caramel: #A35E10; --yfont: "Bricolage Grotesque", "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
-.a:has(.y) { --esp: #3D2319; --esp-2: #2A170F; --sun: #FFB61D; --yfont: "Bricolage Grotesque", "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
+.y { --esp: #3D2319; --esp-2: #2A170F; --sun: #FFB61D; --paper: #F2F2F0; --caramel: #A35E10; --yfont: var(--font-bricolage), var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif; }
+.a:has(.y) { --esp: #3D2319; --esp-2: #2A170F; --sun: #FFB61D; --yfont: var(--font-bricolage), var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif; }
 .yw { padding: 0 56px; }
 .yd { font-family: var(--yfont); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; font-optical-sizing: auto; }
 .yd em { font-style: normal; color: var(--caramel); }
