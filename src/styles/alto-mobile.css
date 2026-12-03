@@ -36,3 +36,10 @@
   .yme .plan:not(.feat) { background: color-mix(in srgb, var(--esp), #fff 7%); }
   .yme .plan.feat { box-shadow: 0 -18px 40px rgba(20, 10, 5, .35); }
 }
+
+@media (max-width: 760px) {
+  /* sticky add bar: the name and options give way so the add button always fits */
+  .st-in > div:not(.th) { min-width: 0; }
+  .st-in > div:not(.th) > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-in .btn { flex: none; padding: 0 16px; font-size: 14px; }
+}
