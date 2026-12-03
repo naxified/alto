@@ -1,5 +1,6 @@
 import { Torn } from "@/components/shared/Torn";
 import { vars } from "@/lib/cssVars";
+import { FloatingBeans } from "./FloatingBeans";
 import { Topo } from "./Topo";
 
 /** Dawn sky, contour lines and the headline. */
@@ -10,6 +11,7 @@ export function Hero() {
         <div className="yh-dawn" />
         <Topo />
       </div>
+      <FloatingBeans />
       <div className="yh-in yw">
         <div className="yh-copy">
           <h1 className="yd yh-h">
