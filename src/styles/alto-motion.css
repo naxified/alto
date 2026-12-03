@@ -61,3 +61,12 @@
 @keyframes mxSwap { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
 .mx-swap { animation: mxSwap .55s var(--ease-out) both; }
 .bw { position: relative; }
+
+/* origin facts: the grid lines draw across, then each fact rises into its cell */
+.mx-facts { border-top-color: transparent; position: relative; }
+.mx-facts::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--night-line); transform: scaleX(0); transform-origin: left; }
+.mx-facts.in::before { transform: none; transition: transform 1.4s var(--ease-out); }
+.mx-facts > div > * { opacity: 0; transform: translateY(18px); }
+.mx-facts.in > div > * { opacity: 1; transform: none; transition: opacity .8s var(--ease-out), transform 1s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + .2s); }
+.mx-facts.in > div > dd { transition-delay: calc(var(--i, 0) * 90ms + .3s); }
+@media (prefers-reduced-motion: reduce) { .mx-facts::before { transform: none; } .mx-facts > div > * { opacity: 1; transform: none; } }

@@ -1,4 +1,6 @@
 import { Split, wordCount } from "@/components/shared/Split";
+import { CountUp } from "@/components/shared/CountUp";
+import { vars } from "@/lib/cssVars";
 import type { Coffee } from "@/types/coffee.types";
 
 /** A dark band with the farm facts: altitude, producer, region, variety, process and harvest. */
@@ -28,11 +30,11 @@ export function OriginBand({ coffee: p }: { coffee: Coffee }) {
             <p style={{ color: "rgba(255,255,255,.7)" }}>{p.desc}</p>
           </div>
         </div>
-        <dl className="fgrid">
-          {facts.map(([k, v]) => (
-            <div key={k}>
+        <dl className="fgrid mx-facts" data-in>
+          {facts.map(([k, v], i) => (
+            <div key={k} style={vars({ "--i": i })}>
               <dt>{k}</dt>
-              <dd>{v}</dd>
+              <dd>{k === "Altitude" ? <CountUp value={v} /> : v}</dd>
             </div>
           ))}
         </dl>
