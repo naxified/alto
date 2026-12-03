@@ -25,6 +25,8 @@ interface Store {
   add: (id: CoffeeId, o?: AddOptions) => void;
   change: (key: string, delta: number) => void;
   remove: (key: string) => void;
+  /** Empties the cart, after an order is placed. */
+  clear: () => void;
   toast: { msg: string; key: number } | null;
   say: (msg: string) => void;
 }
@@ -96,6 +98,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const change = useCallback((key: string, delta: number) => setCart((c) => bumpLine(c, key, delta)), [setCart]);
   const remove = useCallback((key: string) => setCart((c) => removeLine(c, key)), [setCart]);
+  const clear = useCallback(() => setCart(() => []), [setCart]);
 
   // Escape closes whichever panel is open, and the page behind it stops scrolling.
   useEffect(() => {
@@ -119,8 +122,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<Store>(
-    () => ({ cart, ready, count: cartCount(cart), subtotal: cartSubtotal(cart), bump, added, panel, open: setPanel, add, change, remove, toast, say }),
-    [cart, ready, bump, added, panel, add, change, remove, toast, say],
+    () => ({ cart, ready, count: cartCount(cart), subtotal: cartSubtotal(cart), bump, added, panel, open: setPanel, add, change, remove, clear, toast, say }),
+    [cart, ready, bump, added, panel, add, change, remove, clear, toast, say],
   );
 
   return <StoreContext value={value}>{children}</StoreContext>;
