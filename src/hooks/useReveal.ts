@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Adds "in" to every .rv element the first time it scrolls into view, which plays its rise-in animation. */
+/** Adds "in" to every .rv or [data-in] element the first time it scrolls into view, which plays its rise-in animation. */
 export function useReveal() {
   const path = usePathname();
   useEffect(() => {
@@ -17,7 +17,7 @@ export function useReveal() {
         }),
       { threshold: 0.15 },
     );
-    const t = window.setTimeout(() => document.querySelectorAll(".rv:not(.in)").forEach((el) => io.observe(el)), 60);
+    const t = window.setTimeout(() => document.querySelectorAll(".rv:not(.in), [data-in]:not(.in)").forEach((el) => io.observe(el)), 60);
     return () => {
       window.clearTimeout(t);
       io.disconnect();

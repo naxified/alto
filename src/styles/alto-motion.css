@@ -1,0 +1,15 @@
+/* Alto motion kit. Everything starts from one of two signals:
+   .in   added once when an element with [data-in] first scrolls into view (useReveal)
+   --vp  0 to 1 while an element with [data-vp] crosses the screen (useViewProgress) */
+
+@keyframes mxCard { from { opacity: 0; transform: perspective(1200px) translateY(90px) rotateX(-18deg) scale(.94); } }
+@keyframes mxWord { from { transform: translateY(108%) rotate(5deg); } }
+
+/* headline words climb out of their own line, in reading order */
+.mx-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.mx-w > span { display: inline-block; transform: translateY(108%) rotate(5deg); transform-origin: 0 100%; }
+.in .mx-w > span, .mx-w.in > span { transform: none; transition: transform 1.05s var(--ease-out) calc(var(--i, 0) * 60ms + var(--d, 0s)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-w > span { transform: none; }
+}
