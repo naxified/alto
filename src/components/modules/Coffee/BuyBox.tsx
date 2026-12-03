@@ -1,8 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { GRINDS, SIZES } from "@/data/coffees";
+import { useStore } from "@/components/modules/Layout/StoreProvider";
+import { Icon } from "@/components/shared/Icon";
+import { FREE_SHIP, GRINDS, SIZES } from "@/data/coffees";
 import { FREQUENCIES } from "@/data/home";
+import { useNow } from "@/hooks/useNow";
+import { roastLabel } from "@/lib/dates";
 import { money, money2 } from "@/lib/money";
 import { memberPrice, unitPrice } from "@/lib/pricing";
 import type { Coffee, Size } from "@/types/coffee.types";
@@ -17,6 +21,12 @@ export function BuyBox({ coffee: p }: { coffee: Coffee }) {
 
   const unit = unitPrice(p.id, size);
   const sub = memberPrice(unit);
+  const [qty, setQty] = useState(1);
+  const { add } = useStore();
+  const now = useNow();
+  const total = (mode === "sub" ? sub : unit) * qty;
+  const addIt = () => add(p.id, { size, grind, qty, sub: mode === "sub" ? freq : 0 });
+  const addLabel = `${mode === "sub" ? "Start membership" : "Add to cart"} · ${money2(total)}`;
 
   return (
     <div className="info">
@@ -92,6 +102,36 @@ export function BuyBox({ coffee: p }: { coffee: Coffee }) {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="cta-row">
+        <div className="qty">
+          <button aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))}>
+            <Icon name="minus" small />
+          </button>
+          <span>{qty}</span>
+          <button aria-label="Increase quantity" onClick={() => setQty(Math.min(9, qty + 1))}>
+            <Icon name="plus" small />
+          </button>
+        </div>
+        <button className="btn btn-ink" onClick={addIt}>
+          <span>{addLabel}</span>
+          <Icon name="arrow" small />
+        </button>
+      </div>
+      <div className="assure">
+        <span>
+          <Icon name="flame" small />
+          <span>Roasted {roastLabel(now)}</span>
+        </span>
+        <span>
+          <Icon name="truck" small />
+          <span>{total >= FREE_SHIP || mode === "sub" ? "Free US shipping" : "Free shipping over $40"}</span>
+        </span>
+        <span>
+          <Icon name="undo" small />
+          <span>Not for you? We replace it</span>
+        </span>
       </div>
     </div>
   );
