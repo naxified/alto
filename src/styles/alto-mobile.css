@@ -2,3 +2,8 @@
 
 /* product grid columns may shrink below their content on narrow phones */
 .pp-grid > * { min-width: 0; }
+
+@media (max-width: 760px) {
+  /* hero: keep beans off the headline, copy and buttons; leave the ones around the bags */
+  .yh-beans .yb:nth-child(1), .yh-beans .yb:nth-child(3), .yh-beans .yb:nth-child(5), .yh-beans .yb:nth-child(7) { display: none; }
+}
