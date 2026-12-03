@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { COFFEE_BY_ID, COFFEES, isCoffeeId } from "@/data/coffees";
+
+export function generateStaticParams() {
+  return COFFEES.map((c) => ({ id: c.id }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/coffee/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  if (!isCoffeeId(id)) return {};
+  const c = COFFEE_BY_ID[id];
+  return { title: `${c.name}, ${c.origin}`, description: c.desc, openGraph: { images: [c.img.studio] } };
+}
+
+export default async function CoffeePage({ params }: PageProps<"/coffee/[id]">) {
+  const { id } = await params;
+  if (!isCoffeeId(id)) notFound();
+  const p = COFFEE_BY_ID[id];
+
+  return (
+    <div className="y yp">
+      <div className="pp">
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span>/</span>
+            <Link href="/#range">Coffee</Link>
+            <span>/</span>
+            <span aria-current="page">{p.name}</span>
+          </nav>
+          <div className="pp-grid" />
+        </div>
+      </div>
+    </div>
+  );
+}
