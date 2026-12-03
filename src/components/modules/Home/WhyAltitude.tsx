@@ -3,6 +3,7 @@ import { Icon } from "@/components/shared/Icon";
 import { Sticker } from "@/components/shared/Sticker";
 import { MEDIA } from "@/data/media";
 import { vars } from "@/lib/cssVars";
+import { Split } from "@/components/shared/Split";
 
 const STATS = [
   { b: "1,800 m+", t: "Every coffee grows this high or higher", d: ".05s" },
@@ -21,8 +22,11 @@ export function WhyAltitude() {
       </figure>
       <div className="ya-body">
         <p className="ykick rv">Why Altitude</p>
-        <h2 id="ya-h" className="yd ya-h rv">
-          Thin Air Makes <em>Better Coffee</em>
+        <h2 id="ya-h" className="yd ya-h" data-in>
+          <Split text="Thin Air Makes" />{" "}
+          <em>
+            <Split text="Better Coffee" from={3} />
+          </em>
         </h2>
         <p className="ya-p rv">
           Above 1,800 meters, cold nights slow the cherry down. More weeks on the branch means more sugar in the bean and a brighter, sweeter cup. So we only
