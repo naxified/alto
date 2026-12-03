@@ -14,3 +14,9 @@
   .ys-t::before { content: ""; position: absolute; inset: -28px -20px -16px; z-index: -1; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 36px); }
   .ys-bean img { transform: scale(.72); }
 }
+
+@media (max-width: 760px) {
+  /* farm-to-cup swipe row: first card lines up with the page gutter, last one can reach it too */
+  .yf-grid { scroll-padding-inline: 20px; padding-inline: 20px; overscroll-behavior-x: contain; }
+  .yf-grid::after { content: ""; flex: 0 0 8px; }
+}
