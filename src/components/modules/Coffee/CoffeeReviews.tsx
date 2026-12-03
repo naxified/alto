@@ -26,7 +26,7 @@ export function CoffeeReviews({ coffee: p }: { coffee: Coffee }) {
         </div>
         <div className="plans">
           {REVIEWS[p.id].map(([text, name, meta], i) => (
-            <figure key={name} className="bw rv" style={{ minHeight: 280, ...vars({ "--d": `${i * 0.08}s` }) }}>
+            <figure key={name} className="bw mx-card" data-in data-tilt style={{ minHeight: 280, ...vars({ "--i": i }) }}>
               <span className="stars" aria-label="Rated 5 out of 5">
                 <i className="on" />
                 <i className="on" />
