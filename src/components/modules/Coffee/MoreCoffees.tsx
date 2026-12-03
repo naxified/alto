@@ -21,7 +21,7 @@ export function MoreCoffees({ coffee }: { coffee: Coffee }) {
         </div>
         <div className="range">
           {COFFEES.filter((c) => c.id !== coffee.id).map((c, i) => (
-            <CoffeeCard key={c.id} coffee={c} className="cf yp-card rv" delay={`${i * 0.08}s`}>
+            <CoffeeCard key={c.id} coffee={c} className="cf yp-card" index={i}>
               <span className="ys-alt">Grown at {c.alt.toLocaleString("en-US")} m</span>
               <img className="cf-bag" src={c.img.cut} alt={`Alto ${c.name} coffee bag`} loading="lazy" />
             </CoffeeCard>

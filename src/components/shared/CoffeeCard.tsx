@@ -29,9 +29,28 @@ export function AddPill({ coffee }: { coffee: Coffee }) {
 }
 
 /** A coloured coffee card: altitude, name, origin and the add pill. The whole card links to the coffee. */
-export function CoffeeCard({ coffee, className, delay, children }: { coffee: Coffee; className: string; delay?: string; children?: ReactNode }) {
+export function CoffeeCard({
+  coffee,
+  className,
+  delay,
+  index,
+  children,
+}: {
+  coffee: Coffee;
+  className: string;
+  delay?: string;
+  /** Position in a list: folds the card in on scroll, after the ones before it. */
+  index?: number;
+  children?: ReactNode;
+}) {
+  const reveal = index !== undefined;
   return (
-    <article className={`${className} ${toneOf(coffee.bg)}`} style={vars({ "--bg": coffee.bg, "--fg": coffee.fg, ...(delay ? { "--d": delay } : {}) })}>
+    <article
+      className={`${className} ${toneOf(coffee.bg)}${reveal ? "mx-card" : ""}`}
+      data-in={reveal || undefined}
+      data-tilt
+      style={vars({ "--bg": coffee.bg, "--fg": coffee.fg, ...(delay ? { "--d": delay } : {}), ...(reveal ? { "--i": index } : {}) })}
+    >
       <Link className="cf-link" href={`/coffee/${coffee.id}`} aria-label={`${coffee.name}, ${coffee.origin}, view coffee`} />
       {children}
       <div className="ys-info">
