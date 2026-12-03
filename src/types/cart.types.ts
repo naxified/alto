@@ -8,6 +8,10 @@ export interface CartLine {
   opt: string;
   price: number;
   qty: number;
+  /** Size, grind and weeks between deliveries, kept so the API can price the line again at checkout. */
+  size?: Size["id"];
+  grind?: string;
+  sub?: number;
 }
 
 export interface AddOptions {

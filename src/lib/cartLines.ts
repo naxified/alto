@@ -2,6 +2,7 @@ import { COFFEE_BY_ID, FREE_SHIP } from "@/data/coffees";
 import { memberPrice, sizeById, unitPrice } from "@/lib/pricing";
 import type { AddOptions, CartLine } from "@/types/cart.types";
 import type { CoffeeId } from "@/types/coffee.types";
+import type { SyncLine } from "@/types/order.types";
 
 /** Adds a bag or a membership, stacking onto a matching line. */
 export function addLine(cart: CartLine[], id: CoffeeId, o: AddOptions = {}): CartLine[] {
@@ -17,7 +18,7 @@ export function addLine(cart: CartLine[], id: CoffeeId, o: AddOptions = {}): Car
 
   const name = o.plan ? `${o.plan} membership` : coffee.name;
   const opt = o.plan ? `Starts with ${coffee.name} · Every ${o.sub} weeks` : `${size.label} · ${grind}${o.sub ? ` · Every ${o.sub} weeks` : ""}`;
-  return [...cart, { key, id, name, opt, price, qty }];
+  return [...cart, { key, id, name, opt, price, qty, size: size.id, grind, sub: o.sub ?? 0 }];
 }
 
 /** Changes a line's quantity by delta and drops it at zero. */
@@ -40,4 +41,9 @@ export function cartSubtotal(cart: CartLine[]): number {
 /** How far the cart is from free shipping, as dollars left and a 0 to 100 bar. */
 export function shipping(subtotal: number) {
   return { left: Math.max(0, FREE_SHIP - subtotal), pct: Math.min(100, Math.round((subtotal / FREE_SHIP) * 100)) };
+}
+
+/** The browser cart as the API wants it. Old lines saved before sizes were kept fall back to 12 oz whole bean. */
+export function toSyncLines(cart: CartLine[]): SyncLine[] {
+  return cart.map((l) => ({ coffeeSlug: l.id, sizeCode: l.size ?? "12oz", quantity: l.qty, grind: l.grind ?? "Whole bean", everyWeeks: l.sub ?? 0 }));
 }

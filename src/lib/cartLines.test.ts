@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addLine, bumpLine, cartSubtotal, shipping } from "./cartLines";
+import { addLine, bumpLine, cartSubtotal, shipping, toSyncLines } from "./cartLines";
 
 describe("cart lines", () => {
   it("stacks the same coffee and options into one line", () => {
@@ -21,5 +21,11 @@ describe("cart lines", () => {
 
   it("tracks the way to free shipping", () => {
     expect(shipping(cartSubtotal(addLine([], "summit")))).toEqual({ left: 21, pct: 48 });
+  });
+
+  it("turns lines into what the API syncs", () => {
+    expect(toSyncLines(addLine([], "valley", { size: "2lb", grind: "Espresso", sub: 3 }))).toEqual([
+      { coffeeSlug: "valley", sizeCode: "2lb", quantity: 1, grind: "Espresso", everyWeeks: 3 },
+    ]);
   });
 });
