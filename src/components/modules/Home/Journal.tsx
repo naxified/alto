@@ -36,6 +36,9 @@ export function Journal() {
             <div className="yj-img mx-unveil" data-in data-vp style={vars({ "--i": i })}>
               <img className="mx-par" src={MEDIA[j.img]} alt={j.alt} loading="lazy" />
               <span className="yj-tag">{j.cat}</span>
+              <span className="yj-read" aria-hidden="true">
+                Read the guide <Icon name="arrow" small />
+              </span>
             </div>
             <div className="yj-row">
               <h3>{j.title}</h3>

@@ -141,3 +141,7 @@
   .yj-grid:has(.yj-c:hover) .yj-c:not(:hover) { filter: blur(4px) saturate(.6); opacity: .55; scale: .96; }
   .yj-c:hover { scale: 1.02; }
 }
+
+/* journal photo: a "Read the guide" bar slides up from the bottom edge on hover */
+.yj-read { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 20px; border-radius: 16px; background: rgba(255, 255, 255, .9); backdrop-filter: blur(10px); color: var(--esp); font-weight: 600; font-size: 15px; translate: 0 calc(100% + 20px); transition: translate .55s var(--ease-out); }
+.yj-c:hover .yj-read, .yj-c:focus-visible .yj-read { translate: 0 0; }
