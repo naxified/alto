@@ -1,7 +1,9 @@
+import { Hero } from "@/components/modules/Home/Hero";
+
 export default function HomePage() {
   return (
-    <main>
-      <h1>Alto</h1>
-    </main>
+    <div className="y">
+      <Hero />
+    </div>
   );
 }
