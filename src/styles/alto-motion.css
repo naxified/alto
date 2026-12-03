@@ -94,3 +94,27 @@
 
 /* count-up numbers keep the size and colour of the label they sit in */
 .a b .mx-count, .a b .mx-count > span, .a dd .mx-count, .a dd .mx-count > span { font: inherit; color: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; }
+
+/* farm to cup, wide screens: the section pins and the four cards slide sideways with the scroll.
+   --vp runs over (screen + section); the pinned stretch is .25 to .75 for a 300vh section, so --k maps that to 0..1 */
+.yf-bar { display: none; }
+@media (min-width: 1101px) {
+  .yf-pin { height: 300vh; padding-bottom: 0; --k: clamp(0, calc((var(--vp, 0) - .27) / .44), 1); }
+  .yf-stick { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding-top: 72px; }
+  .yf-pin .yf-head { padding-bottom: 36px; }
+  .yf-pin .yf-grid { display: flex; gap: 24px; width: max-content; max-width: none; --cw-card: min(36vw, 600px); translate: calc(var(--k) * (-4 * var(--cw-card) - 72px + 100vw - 2 * max(56px, (100vw - var(--cw)) / 2))) 0; will-change: translate; }
+  .yf-pin .yf-grid { margin-left: max(56px, (100vw - var(--cw)) / 2); padding: 0; }
+  .yf-pin .yf-c { flex: 0 0 var(--cw-card); height: min(58vh, 560px); margin-top: 0; translate: none; }
+  .yf-pin .yf-c:nth-child(even) { margin-top: 0; translate: none; }
+  /* each photo slides a little slower than its card, like looking through a window */
+  .yf-pin .yf-c .mx-par { translate: calc((var(--k) - .5) * 14%) 0; }
+  /* cards lean back as they come in from the right and settle flat */
+  .yf-pin .yf-c { rotate: y calc(clamp(0, calc(var(--i) * .3 - var(--k) * 1.2), 1) * -16deg); transform-origin: 0 50%; }
+  .yf-pin .yf-grid { perspective: 1600px; }
+  .yf-bar { display: flex; align-items: center; gap: 28px; margin-top: 34px; }
+  .yf-count { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; color: var(--ink-3); }
+  .yf-count i { display: block; height: 1.15em; overflow: hidden; font-style: normal; color: var(--esp); font-size: 30px; line-height: 1.15; }
+  .yf-count b { display: block; font-weight: 700; translate: 0 calc(round(down, min(var(--k), .999) * 4, 1) * -100%); transition: translate .5s var(--ease-out); }
+  .yf-track { flex: 1; height: 3px; border-radius: 3px; background: var(--paper); overflow: hidden; }
+  .yf-track i { display: block; height: 100%; background: var(--esp); transform-origin: left; scale: var(--k) 1; }
+}
