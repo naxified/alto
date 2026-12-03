@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { Icon } from "@/components/shared/Icon";
+import { CountUp } from "@/components/shared/CountUp";
 import { Sticker } from "@/components/shared/Sticker";
 import { MEDIA } from "@/data/media";
 import { vars } from "@/lib/cssVars";
 import { Split } from "@/components/shared/Split";
 
 const STATS = [
-  { b: "1,800 m+", t: "Every coffee grows this high or higher", d: ".05s" },
-  { b: "2×", t: "What we pay farms vs the Fairtrade minimum", d: ".12s" },
-  { b: "48 h", t: "From our roaster to your door", d: ".19s" },
+  { b: "1,800 m+", t: "Every coffee grows this high or higher" },
+  { b: "2×", t: "What we pay farms vs the Fairtrade minimum" },
+  { b: "48 h", t: "From our roaster to your door" },
 ];
 
 /** Why altitude matters, next to a farmer at harvest. */
@@ -35,9 +36,11 @@ export function WhyAltitude() {
           buy this high, and we pay twice the Fairtrade minimum, every year.
         </p>
         <div className="ya-stats">
-          {STATS.map((s) => (
-            <div key={s.b} className="rv" style={vars({ "--d": s.d })}>
-              <b className="yd">{s.b}</b>
+          {STATS.map((s, i) => (
+            <div key={s.b} className="mx-card" data-in style={vars({ "--i": i })}>
+              <b className="yd">
+                <CountUp value={s.b} />
+              </b>
               <span>{s.t}</span>
             </div>
           ))}
