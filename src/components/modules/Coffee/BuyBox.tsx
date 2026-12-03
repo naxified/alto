@@ -11,6 +11,7 @@ import { money, money2 } from "@/lib/money";
 import { memberPrice, unitPrice } from "@/lib/pricing";
 import type { Coffee, Size } from "@/types/coffee.types";
 import { CoffeeIntro } from "./CoffeeIntro";
+import { Details } from "./Details";
 
 /** The right column: what the coffee is, then the choices and the add button. */
 export function BuyBox({ coffee: p }: { coffee: Coffee }) {
@@ -133,6 +134,8 @@ export function BuyBox({ coffee: p }: { coffee: Coffee }) {
           <span>Not for you? We replace it</span>
         </span>
       </div>
+
+      <Details coffee={p} />
     </div>
   );
 }
