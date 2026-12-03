@@ -9,6 +9,7 @@ import { FREQUENCIES, PLANS } from "@/data/home";
 import { vars } from "@/lib/cssVars";
 import { money2 } from "@/lib/money";
 import { memberPrice, perMonth } from "@/lib/pricing";
+import { Split } from "@/components/shared/Split";
 
 /** Three membership plans with a delivery frequency switch. */
 export function Membership() {
@@ -22,8 +23,11 @@ export function Membership() {
         <div className="shead">
           <div className="rv">
             <p className="ykick ykick-l">The Alto Membership</p>
-            <h2 id="mem-h" className="yd yme-h">
-              Never Run Out <em>of Great Coffee</em>
+            <h2 id="mem-h" className="yd yme-h" data-in>
+              <Split text="Never Run Out" />{" "}
+              <em>
+                <Split text="of Great Coffee" from={3} />
+              </em>
             </h2>
           </div>
           <div className="shead-side rv" style={vars({ "--d": ".1s" })}>
