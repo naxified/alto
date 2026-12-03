@@ -81,3 +81,7 @@
 .ym .ym-b { translate: calc((var(--vp, .5) - .5) * 14%) 0; }
 /* ...and lean with the scroll speed, settling back when the page stops */
 .ym-track > span { display: inline-flex; transform: skewX(calc(var(--vel, 0) * -14deg)); }
+
+/* member quote: every new quote rises in word by word */
+.mx-quote .mx-w > span { transform: none; animation: mxWord .9s var(--ease-out) calc(var(--i, 0) * 32ms) backwards; }
+.mx-quote + .mx-swap { animation-delay: .35s; }

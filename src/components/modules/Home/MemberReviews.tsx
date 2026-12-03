@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Split } from "@/components/shared/Split";
 import { Icon } from "@/components/shared/Icon";
 import { QUOTES } from "@/data/home";
 
@@ -25,10 +26,10 @@ export function MemberReviews() {
           <i />
           <i />
         </span>
-        <blockquote className="q-text" key={`q${qi}`}>
-          “{q.text}”
+        <blockquote className="q-text mx-quote" key={`q${qi}`}>
+          <Split text={`“${q.text}”`} />
         </blockquote>
-        <div className="q-by" key={`b${qi}`}>
+        <div className="q-by mx-swap" key={`b${qi}`}>
           <b>{q.name}</b>
           <span>{q.meta}</span>
         </div>
