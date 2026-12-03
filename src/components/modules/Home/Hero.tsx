@@ -2,6 +2,7 @@ import { Torn } from "@/components/shared/Torn";
 import { vars } from "@/lib/cssVars";
 import { FloatingBeans } from "./FloatingBeans";
 import { HeroActions } from "./HeroActions";
+import { HeroFrame } from "./HeroFrame";
 import { HeroProof } from "./HeroProof";
 import { HeroStage } from "./HeroStage";
 import { HeroTrust } from "./HeroTrust";
@@ -10,7 +11,7 @@ import { Topo } from "./Topo";
 /** Dawn sky, contour lines and the headline. */
 export function Hero() {
   return (
-    <section className="yh" aria-label="Alto Coffee">
+    <HeroFrame>
       <div className="yh-sky" aria-hidden="true">
         <div className="yh-dawn" />
         <Topo />
@@ -38,6 +39,6 @@ export function Hero() {
       </div>
       <HeroProof />
       <Torn edge={0} />
-    </section>
+    </HeroFrame>
   );
 }
