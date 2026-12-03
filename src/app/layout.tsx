@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "@/styles/alto.css";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
