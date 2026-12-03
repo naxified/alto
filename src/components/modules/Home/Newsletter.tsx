@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { joinListAction } from "@/app/_action";
 import { Torn } from "@/components/shared/Torn";
 import { FloatingBeans } from "./FloatingBeans";
+import { Split } from "@/components/shared/Split";
 
 /** The Alto List sign-up: 10% off the first bag, shown as a code once you join. */
 export function Newsletter() {
@@ -27,8 +28,11 @@ export function Newsletter() {
       <FloatingBeans set="band" />
       <div className="yw yn-in">
         <p className="ykick ykick-l">The Alto List</p>
-        <h2 id="nl-h" className="yd yn-h">
-          <em>Start Higher.</em> 10% Off Your First Bag
+        <h2 id="nl-h" className="yd yn-h" data-in>
+          <em>
+            <Split text="Start Higher." />
+          </em>{" "}
+          <Split text="10% Off Your First Bag" from={2} />
         </h2>
         <p className="yn-p">New harvests, brew guides and first pick of rare small lots. One email a week, never more.</p>
         <div className="yn-form">
