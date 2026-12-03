@@ -23,3 +23,28 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
 }
+
+/* Shared content box: nav and sections stay inside 1500px, so a 1920 screen keeps wide margins. */
+:root {
+  --cw: 1500px;
+  --gut: 56px;
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --gut: 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --gut: 20px;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: calc(var(--cw) + var(--gut) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
