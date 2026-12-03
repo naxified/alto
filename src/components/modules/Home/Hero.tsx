@@ -1,6 +1,7 @@
 import { Torn } from "@/components/shared/Torn";
 import { vars } from "@/lib/cssVars";
 import { FloatingBeans } from "./FloatingBeans";
+import { HeroTrust } from "./HeroTrust";
 import { Topo } from "./Topo";
 
 /** Dawn sky, contour lines and the headline. */
@@ -27,6 +28,7 @@ export function Hero() {
           <p className="yh-p rise" style={vars({ "--d": ".5s" })}>
             Rare single-origin lots from farms above 1,800 meters, where cold nights build a sweeter cherry. Roasted on Tuesday, at your door by Thursday.
           </p>
+          <HeroTrust />
         </div>
       </div>
       <Torn edge={0} />
