@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { vars } from "@/lib/cssVars";
 import { Icon } from "@/components/shared/Icon";
 import { COFFEES } from "@/data/coffees";
 
@@ -71,8 +72,11 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="ftr-word" aria-hidden="true">
-          Al<i>t</i>o
+        <div className="ftr-word mx-letters" aria-hidden="true" data-in>
+          <span style={vars({ "--i": 0 })}>A</span>
+          <span style={vars({ "--i": 1 })}>l</span>
+          <i style={vars({ "--i": 2 })}>t</i>
+          <span style={vars({ "--i": 3 })}>o</span>
         </div>
         <div className="ftr-bot">
           <span>© 2026 Alto Coffee</span>
