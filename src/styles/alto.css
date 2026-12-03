@@ -1095,5 +1095,5 @@
 
 /* ---------- shared content box: at 1920 the nav and every section stay inside 1500px ---------- */
 .a { --cw: 1500px; }
-.yw, .a:has(.y) .hdr .wrap, .yp .wrap { width: 100%; max-width: calc(var(--cw) + 112px); margin-inline: auto; }
-@media (max-width: 760px) { .yw, .a:has(.y) .hdr .wrap, .yp .wrap { max-width: none; } }
+.yw, .a:has(.y) .hdr .wrap, .yp .wrap, .a:has(.y) .ftr .wrap { width: 100%; max-width: calc(var(--cw) + 112px); margin-inline: auto; }
+@media (max-width: 760px) { .yw, .a:has(.y) .hdr .wrap, .yp .wrap, .a:has(.y) .ftr .wrap { max-width: none; } }
