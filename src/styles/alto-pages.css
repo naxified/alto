@@ -1,0 +1,89 @@
+/* Checkout and order tracking. Built on the Alto store tokens (espresso, sun, Bricolage) from alto.css. */
+
+/* ---------- page head ---------- */
+.pg { padding: 140px 0 112px; }
+.pg-head { margin-bottom: 40px; }
+.pg-head h1 { margin-top: 14px; font-size: 64px; color: var(--esp); }
+.pg-head p { margin-top: 14px; color: var(--ink-2); max-width: 56ch; }
+
+/* ---------- form fields ---------- */
+.fld { display: grid; gap: 10px; margin-top: 16px; }
+.fld input, .fld select, .code-row input { width: 100%; height: 54px; border-radius: 14px; border: 1.5px solid var(--line); padding: 0 18px; font-size: 15.5px; background: #fff; outline: 0; transition: border-color .2s var(--ease); }
+.fld input:focus, .fld select:focus, .code-row input:focus { border-color: var(--esp); }
+.fld [aria-invalid="true"] { border-color: #C2412D; }
+.form-err { font-size: 14px; font-weight: 500; color: #C2412D; }
+
+/* ---------- checkout grid ---------- */
+.co { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 48px; align-items: start; }
+.co-card { border-radius: var(--r-lg); background: var(--paper, #F2F2F0); padding: 28px; }
+.co-card + .co-card { margin-top: 16px; }
+.co-card h3 { font-family: var(--yfont); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--esp); }
+.co-row-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.co-note { font-size: 14px; color: var(--ink-3); margin-top: 14px; }
+.co .ybtn { height: 60px; font-size: 16.5px; margin-top: 20px; }
+
+/* ---------- order summary ---------- */
+.co-sum { position: sticky; top: 112px; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1.5px var(--line); padding: 24px 28px; }
+.co-sum h3 { font-family: var(--yfont); font-size: 22px; font-weight: 700; color: var(--esp); }
+.co-sum .line { grid-template-columns: 64px 1fr auto; animation: none; }
+.co-sum .line .th { width: 64px; height: 78px; position: relative; overflow: visible; }
+.co-sum .line .th img { border-radius: 12px; }
+.co-sum .line b { font-family: var(--yfont); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+.co-sum .opt { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+.co-sum .pr { font-weight: 600; }
+.qty-dot { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--esp); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.co-tot { display: grid; gap: 8px; padding: 18px 0 6px; font-size: 15px; }
+.co-tot div { display: flex; justify-content: space-between; }
+.co-tot .save { color: var(--ok); font-weight: 600; }
+.co-tot .grand { font-family: var(--yfont); font-size: 22px; font-weight: 700; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--line); color: var(--esp); }
+
+/* ---------- list code ---------- */
+.code-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 14px; }
+.code-row input { text-transform: uppercase; }
+.code-row .ybtn { height: 54px; margin: 0; }
+.code-ok { font-size: 14.5px; font-weight: 600; color: var(--ok); margin-top: 10px; }
+.text-link { margin-top: 8px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- empty and placed ---------- */
+.co-empty { text-align: center; padding: 96px 24px; border-radius: var(--r-lg); background: var(--paper, #F2F2F0); }
+.co-empty b { display: block; font-family: var(--yfont); font-size: 34px; font-weight: 700; letter-spacing: -0.03em; color: var(--esp); }
+.co-empty p { margin: 8px 0 24px; color: var(--ink-2); }
+.placed { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+.placed .ei { width: 76px; height: 76px; border-radius: 50%; background: var(--sun); color: var(--esp); display: grid; place-items: center; margin: 0 auto 20px; }
+.placed h1 { font-size: 56px; color: var(--esp); }
+.placed p { color: var(--ink-2); margin-top: 12px; }
+
+/* ---------- order details ---------- */
+.ord { border-radius: var(--r-lg); box-shadow: inset 0 0 0 1.5px var(--line); padding: 28px; }
+.ord-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: baseline; }
+.ord-top b { font-family: var(--yfont); font-size: 24px; letter-spacing: -0.02em; color: var(--esp); }
+.ord-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 22px 0; }
+.ord-meta span { display: block; font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.ord-meta p { font-size: 15px; margin-top: 2px; }
+.ord .line { grid-template-columns: 1fr auto; animation: none; padding: 14px 0; }
+.ord .line b { font-family: var(--yfont); font-weight: 700; font-size: 17px; }
+.ord-pill { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--sun); color: var(--esp); text-transform: capitalize; }
+.ord-pill.cancelled { background: #FBE9E7; color: #B3261E; }
+.ord-pill.delivered { background: #E3F1EB; color: var(--ok); }
+.otl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 22px; }
+.otl li { font-size: 13.5px; font-weight: 600; color: var(--ink-3); }
+.otl li::before { content: ""; display: block; height: 6px; border-radius: 999px; background: var(--line); margin-bottom: 10px; }
+.otl li.done, .otl li.current { color: var(--esp); }
+.otl li.done::before { background: var(--esp); }
+.otl li.current::before { background: linear-gradient(90deg, var(--sun) 50%, var(--line) 50%); }
+.lookup { max-width: 620px; }
+.lookup .fld { grid-template-columns: 1fr 1fr; }
+.lookup .fld .ybtn, .lookup .fld .form-err { grid-column: 1 / -1; }
+
+@media (max-width: 1100px) {
+  .co { grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; }
+}
+@media (max-width: 860px) {
+  .pg { padding: 110px 0 72px; }
+  .pg-head h1, .placed h1 { font-size: 40px; }
+  .co { grid-template-columns: 1fr; }
+  .co-sum { position: static; order: -1; }
+  .co-card, .ord { padding: 20px; }
+  .co-row-3, .lookup .fld, .ord-meta { grid-template-columns: 1fr; }
+  .otl li { font-size: 12px; }
+}

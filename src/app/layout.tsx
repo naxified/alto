@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "@/styles/alto.css";
+import "@/styles/alto-pages.css";
 import { Footer } from "@/components/modules/Layout/Footer";
 import { SiteShell } from "@/components/modules/Layout/SiteShell";
 import { display, sans, serif } from "@/lib/fonts";
