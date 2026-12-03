@@ -99,10 +99,10 @@ export function CartDrawer() {
               <span>Subtotal</span>
               <b>{money2(subtotal)}</b>
             </div>
-            <button className="btn btn-ink btn-block" onClick={() => say("Checkout is turned off in this design concept")}>
+            <Link className="btn btn-ink btn-block" href="/checkout" onClick={close}>
               <span>Checkout</span>
               <Icon name="arrow" small />
-            </button>
+            </Link>
             <p className="small">Taxes and shipping calculated at checkout.</p>
           </div>
         )}
