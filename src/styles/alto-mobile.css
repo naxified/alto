@@ -43,3 +43,9 @@
   .st-in > div:not(.th) > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .st-in .btn { flex: none; padding: 0 16px; font-size: 14px; }
 }
+
+@media (max-width: 760px) {
+  /* add-to-bag row: the button takes what is left next to the quantity, never more */
+  .cta-row { grid-template-columns: auto minmax(0, 1fr); }
+  .cta-row .btn { padding: 0 16px; white-space: nowrap; }
+}
