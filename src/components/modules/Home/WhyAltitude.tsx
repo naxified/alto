@@ -15,8 +15,10 @@ const STATS = [
 export function WhyAltitude() {
   return (
     <section className="ya yw" aria-labelledby="ya-h">
-      <figure className="ya-img rv">
-        <img src={MEDIA["farmer-smile"]} alt="A coffee farmer smiling during the harvest" loading="lazy" />
+      <figure className="ya-img">
+        <div className="ya-ph mx-unveil" data-in data-vp>
+          <img className="mx-par" src={MEDIA["farmer-smile"]} alt="A coffee farmer smiling during the harvest" loading="lazy" />
+        </div>
         <Sticker id="s2" className="s2" text="Paid twice the Fairtrade minimum · " />
         <figcaption>Harvest season, high in the mountains</figcaption>
       </figure>

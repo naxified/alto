@@ -13,3 +13,27 @@
 @media (prefers-reduced-motion: reduce) {
   .mx-w > span { transform: none; }
 }
+
+/* cards fold up toward the reader as they arrive, one after another */
+[data-in].mx-card:not(.in) { opacity: 0; }
+.mx-card.in { animation: mxCard 1.25s var(--ease-out) calc(var(--i, 0) * 110ms) backwards; transform-origin: 50% 100%; }
+
+/* photos: a curtain lifts off the frame and the picture settles out of a slow zoom */
+.mx-unveil { clip-path: inset(100% 0 0 0); }
+.mx-unveil.in { clip-path: inset(0); transition: clip-path 1.35s cubic-bezier(.77, 0, .18, 1) calc(var(--i, 0) * 110ms + var(--d, 0s)); }
+.mx-unveil .mx-par { scale: 1.34; }
+.mx-unveil.in .mx-par { scale: 1.14; transition: scale 2.2s var(--ease-out) calc(var(--i, 0) * 110ms + var(--d, 0s)); }
+
+/* parallax: the photo drifts against the scroll inside its frame */
+.mx-par { translate: 0 calc((var(--vp, .5) - .5) * -16%); will-change: translate; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-in].mx-card:not(.in) { opacity: 1; }
+  .mx-unveil { clip-path: none; }
+  .mx-par { translate: none; scale: 1; }
+}
+
+/* why altitude photo */
+.ya-ph { border-radius: 36px; overflow: hidden; }
+.ya-ph > img { display: block; }
+@media (max-width: 760px) { .ya-ph { border-radius: 28px; } }
