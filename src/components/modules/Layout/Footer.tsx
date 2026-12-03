@@ -2,7 +2,13 @@ import Link from "next/link";
 import { Icon } from "@/components/shared/Icon";
 import { COFFEES } from "@/data/coffees";
 
-const HELP = ["Shipping and returns", "Manage membership", "Brew guides", "Contact us"];
+const HELP: [string, string][] = [
+  ["Track your order", "/orders"],
+  ["Shipping and returns", "#"],
+  ["Manage membership", "#"],
+  ["Brew guides", "/#journal"],
+  ["Contact us", "#"],
+];
 const PAY = ["VISA", "MC", "AMEX", "PayPal", "Apple Pay", "Shop Pay"];
 
 export function Footer() {
@@ -40,9 +46,9 @@ export function Footer() {
           <div>
             <h5>Help</h5>
             <ul>
-              {HELP.map((h) => (
-                <li key={h}>
-                  <a href="#">{h}</a>
+              {HELP.map(([label, href]) => (
+                <li key={label}>
+                  <Link href={href}>{label}</Link>
                 </li>
               ))}
             </ul>
