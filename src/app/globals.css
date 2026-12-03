@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/*
+ * Alto design tokens.
+ * Components use these tokens only, never raw hex. The brand palette lands here once the brief is in.
+ */
+@theme {
+  --color-paper: #ffffff;
+  --color-tile: #f4f4f5;
+  --color-ink: #111113;
+  --color-ink-2: #4a4a50;
+  --color-ink-3: #8b8b92;
+  --color-line: rgb(17 17 19 / 0.1);
+  --color-accent: #111113;
+
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
