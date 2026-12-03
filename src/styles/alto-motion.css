@@ -49,3 +49,10 @@
   .yf-grid .yf-c:nth-child(odd) { translate: 0 calc((var(--vp, .5) - .5) * 40px); }
 }
 @media (prefers-reduced-motion: reduce) { .yf-cap > *, .yf-n { opacity: 1; transform: none; scale: 1; } }
+
+/* tilt: cards lean toward the mouse with a light that follows it */
+[data-tilt] { rotate: var(--ax, 0) var(--ay, 1) 0 var(--ta, 0deg); transition: rotate .7s var(--ease-out); }
+[data-tilt].tilting { transition: rotate .15s linear; }
+[data-tilt]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .4s var(--ease); background: radial-gradient(420px circle at var(--lx, 50%) var(--ly, 50%), rgba(255, 255, 255, .16), transparent 60%); }
+[data-tilt].tilting::after { opacity: 1; }
+.plans, .range, .yj-grid { perspective: 1400px; }

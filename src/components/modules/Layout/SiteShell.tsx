@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import { useTilt } from "@/hooks/useTilt";
 import { useViewProgress } from "@/hooks/useViewProgress";
 import { CartDrawer } from "./CartDrawer";
 import { Header } from "./Header";
@@ -13,6 +14,7 @@ import { Toast } from "./Toast";
 function Reveal() {
   useReveal();
   useViewProgress();
+  useTilt();
   return null;
 }
 
