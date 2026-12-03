@@ -32,9 +32,9 @@ export function Journal() {
       </div>
       <div className="yj-grid yw">
         {POSTS.map((j, i) => (
-          <a key={j.title} className="yj-c rv" href="#" style={vars({ "--d": `${i * 0.08}s` })} onClick={soon}>
-            <div className="yj-img">
-              <img src={MEDIA[j.img]} alt={j.alt} loading="lazy" />
+          <a key={j.title} className="yj-c mx-card" data-in href="#" style={vars({ "--i": i })} onClick={soon}>
+            <div className="yj-img mx-unveil" data-in data-vp style={vars({ "--i": i })}>
+              <img className="mx-par" src={MEDIA[j.img]} alt={j.alt} loading="lazy" />
               <span className="yj-tag">{j.cat}</span>
             </div>
             <div className="yj-row">
