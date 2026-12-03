@@ -79,3 +79,5 @@
 /* marquee: the two bands slide against each other as the page scrolls past */
 .ym .ym-a { translate: calc((var(--vp, .5) - .5) * -14%) 0; }
 .ym .ym-b { translate: calc((var(--vp, .5) - .5) * 14%) 0; }
+/* ...and lean with the scroll speed, settling back when the page stops */
+.ym-track > span { display: inline-flex; transform: skewX(calc(var(--vel, 0) * -14deg)); }
