@@ -40,7 +40,7 @@ export function CountUp({ value, ms = 1600 }: { value: string; ms?: number }) {
   }, [value, ms]);
 
   return (
-    <span ref={ref} aria-label={value}>
+    <span ref={ref} className="mx-count" aria-label={value}>
       <span aria-hidden="true">{shown}</span>
     </span>
   );
