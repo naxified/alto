@@ -6,6 +6,7 @@ import { FarmToCup } from "@/components/modules/Home/FarmToCup";
 import { Membership } from "@/components/modules/Home/Membership";
 import { MemberReviews } from "@/components/modules/Home/MemberReviews";
 import { Journal } from "@/components/modules/Home/Journal";
+import { Newsletter } from "@/components/modules/Home/Newsletter";
 
 export default function HomePage() {
   return (
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Membership />
       <MemberReviews />
       <Journal />
+      <Newsletter />
     </div>
   );
 }
