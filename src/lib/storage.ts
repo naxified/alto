@@ -1,4 +1,4 @@
-const PREFIX = "alto:";
+const PREFIX = "alto1:";
 
 /** Read a saved value. Returns null when nothing is saved or storage is blocked. */
 export function load<T>(key: string): T | null {
