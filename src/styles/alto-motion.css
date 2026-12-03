@@ -56,3 +56,7 @@
 [data-tilt]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .4s var(--ease); background: radial-gradient(420px circle at var(--lx, 50%) var(--ly, 50%), rgba(255, 255, 255, .16), transparent 60%); }
 [data-tilt].tilting::after { opacity: 1; }
 .plans, .range, .yj-grid { perspective: 1400px; }
+
+/* a line that changes (like the monthly price) slides in fresh */
+@keyframes mxSwap { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+.mx-swap { animation: mxSwap .55s var(--ease-out) both; }

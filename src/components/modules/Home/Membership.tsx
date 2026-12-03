@@ -55,7 +55,7 @@ export function Membership() {
                   <s>{money2(p.full)}</s>
                   <span>per delivery</span>
                 </div>
-                <p className="plan-mo">
+                <p className="plan-mo mx-swap" key={freq}>
                   About {money2(perMonth(price, freq))} a month, delivered every {freq} weeks
                 </p>
                 <ul className="perks">
