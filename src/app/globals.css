@@ -5,46 +5,36 @@
  * Components use these tokens only, never raw hex. The brand palette lands here once the brief is in.
  */
 @theme {
+  /* surfaces */
   --color-paper: #ffffff;
-  --color-tile: #f4f4f5;
-  --color-ink: #111113;
-  --color-ink-2: #4a4a50;
-  --color-ink-3: #8b8b92;
-  --color-line: rgb(17 17 19 / 0.1);
-  --color-accent: #111113;
+  --color-mist: #eef0f2;
+  --color-night: #0b0d11;
+  --color-esp: #3d2319;
+  --color-esp-2: #2a170f;
 
-  --radius-sm: 12px;
-  --radius-lg: 24px;
+  /* text */
+  --color-ink: #0c0d10;
+  --color-ink-2: #4a4e57;
+  --color-ink-3: #8a8e97;
+  --color-line: #e2e4e8;
 
-  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* brand */
+  --color-sun: #ffb61d;
+  --color-caramel: #a35e10;
+  --color-blue: #2b4cff;
+  --color-glacier: #c5caf4;
+  --color-ok: #1e7a4e;
+
+  /* radii */
+  --radius-sm: 18px;
+  --radius-lg: 28px;
+
+  /* motion */
+  --ease-brand: cubic-bezier(0.22, 0.7, 0.15, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-}
-
-/* Shared content box: nav and sections stay inside 1500px, so a 1920 screen keeps wide margins. */
-:root {
-  --cw: 1500px;
-  --gut: 56px;
-}
-
-@media (max-width: 1180px) {
-  :root {
-    --gut: 32px;
-  }
-}
-
-@media (max-width: 860px) {
-  :root {
-    --gut: 20px;
-  }
-}
-
-@utility wrap {
-  width: 100%;
-  max-width: calc(var(--cw) + var(--gut) * 2);
-  margin-inline: auto;
-  padding-inline: var(--gut);
 }
