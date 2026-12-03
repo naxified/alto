@@ -23,7 +23,7 @@ export function BrewGuide() {
         </div>
         <div className="brew">
           {BREWS.map((b, i) => (
-            <div key={b.title} className="bw rv" style={vars({ "--d": `${i * 0.08}s` })}>
+            <div key={b.title} className="bw mx-card" data-in data-tilt style={vars({ "--i": i })}>
               <h3>{b.title}</h3>
               <p>{b.text}</p>
               <dl>

@@ -60,3 +60,4 @@
 /* a line that changes (like the monthly price) slides in fresh */
 @keyframes mxSwap { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
 .mx-swap { animation: mxSwap .55s var(--ease-out) both; }
+.bw { position: relative; }
