@@ -46,6 +46,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setPanel(null);
   }
 
+  // Another tab changed the cart: follow it.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== "alto1:cart") return;
+      const next = load<CartLine[]>("cart") ?? [];
+      setCartState(next.filter((l) => l.id in COFFEE_BY_ID));
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   useEffect(() => {
     const saved = load<CartLine[]>("cart");
     // Only keep lines for coffees that still exist.
