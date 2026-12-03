@@ -75,3 +75,7 @@
 @keyframes mxWipe { from { clip-path: inset(0 0 0 100%); scale: 1.12; } to { clip-path: inset(0); scale: 1; } }
 .gal-main img { animation: mxWipe 1s cubic-bezier(.77, 0, .18, 1) both; }
 .gal-main { background: var(--mist); }
+
+/* marquee: the two bands slide against each other as the page scrolls past */
+.ym .ym-a { translate: calc((var(--vp, .5) - .5) * -14%) 0; }
+.ym .ym-b { translate: calc((var(--vp, .5) - .5) * 14%) 0; }

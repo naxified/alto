@@ -3,7 +3,7 @@ import { TICK, TICK2 } from "@/data/home";
 /** Two crossing bands that scroll in opposite directions. */
 export function Marquee() {
   return (
-    <div className="ym" aria-hidden="true">
+    <div className="ym" aria-hidden="true" data-vp>
       <div className="ym-band ym-a">
         <div className="ym-track">
           {[...TICK, ...TICK].map((t, i) => (
