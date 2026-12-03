@@ -20,7 +20,7 @@ export function CoffeeReviews({ coffee: p }: { coffee: Coffee }) {
             </p>
           </div>
         </div>
-        <div className="plans" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+        <div className="plans">
           {REVIEWS[p.id].map(([text, name, meta], i) => (
             <figure key={name} className="bw rv" style={{ minHeight: 280, ...vars({ "--d": `${i * 0.08}s` }) }}>
               <span className="stars" aria-label="Rated 5 out of 5">
