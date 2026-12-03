@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/modules/Layout/StoreProvider";
 import { Icon } from "@/components/shared/Icon";
 import { FREE_SHIP, GRINDS, SIZES } from "@/data/coffees";
@@ -8,10 +8,11 @@ import { FREQUENCIES } from "@/data/home";
 import { useNow } from "@/hooks/useNow";
 import { roastLabel } from "@/lib/dates";
 import { money, money2 } from "@/lib/money";
-import { memberPrice, unitPrice } from "@/lib/pricing";
+import { memberPrice, sizeById, unitPrice } from "@/lib/pricing";
 import type { Coffee, Size } from "@/types/coffee.types";
 import { CoffeeIntro } from "./CoffeeIntro";
 import { Details } from "./Details";
+import { StickyBuy } from "./StickyBuy";
 
 /** The right column: what the coffee is, then the choices and the add button. */
 export function BuyBox({ coffee: p }: { coffee: Coffee }) {
@@ -27,6 +28,17 @@ export function BuyBox({ coffee: p }: { coffee: Coffee }) {
   const now = useNow();
   const total = (mode === "sub" ? sub : unit) * qty;
   const addIt = () => add(p.id, { size, grind, qty, sub: mode === "sub" ? freq : 0 });
+  const buyRef = useRef<HTMLDivElement>(null);
+  const [sticky, setSticky] = useState(false);
+
+  useEffect(() => {
+    const el = buyRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setSticky(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const addLabel = `${mode === "sub" ? "Start membership" : "Add to cart"} · ${money2(total)}`;
 
   return (
@@ -105,7 +117,7 @@ export function BuyBox({ coffee: p }: { coffee: Coffee }) {
         </div>
       </div>
 
-      <div className="cta-row">
+      <div className="cta-row" ref={buyRef}>
         <div className="qty">
           <button aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))}>
             <Icon name="minus" small />
@@ -136,6 +148,13 @@ export function BuyBox({ coffee: p }: { coffee: Coffee }) {
       </div>
 
       <Details coffee={p} />
+      <StickyBuy
+        coffee={p}
+        on={sticky}
+        opt={`${sizeById(size).label} · ${grind}${mode === "sub" ? ` · Every ${freq} weeks` : ""}`}
+        label={addLabel}
+        onAdd={addIt}
+      />
     </div>
   );
 }
