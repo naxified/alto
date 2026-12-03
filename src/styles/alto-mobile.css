@@ -49,3 +49,7 @@
   .cta-row { grid-template-columns: auto minmax(0, 1fr); }
   .cta-row .btn { padding: 0 16px; white-space: nowrap; }
 }
+
+/* dark coffee cards outside the range story (coffee page) get the same see-through price pill */
+.cf.dk .ys-add { background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.cf.dk .ys-add i { color: #141518; }
