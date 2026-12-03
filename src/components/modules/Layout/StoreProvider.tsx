@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { COFFEE_BY_ID } from "@/data/coffees";
 import { addLine, bumpLine, cartCount, cartSubtotal, removeLine } from "@/lib/cartLines";
@@ -36,6 +37,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [panel, setPanel] = useState<Panel>(null);
   const [toast, setToast] = useState<Store["toast"]>(null);
   const timers = useRef<{ toast?: number; added?: number }>({});
+  const path = usePathname();
+
+  // Moving to another page closes any open panel.
+  const [lastPath, setLastPath] = useState(path);
+  if (path !== lastPath) {
+    setLastPath(path);
+    setPanel(null);
+  }
 
   useEffect(() => {
     const saved = load<CartLine[]>("cart");
