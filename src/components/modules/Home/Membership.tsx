@@ -41,7 +41,7 @@ export function Membership() {
             </div>
           </div>
         </div>
-        <div className="plans">
+        <div className="plans plans-fan" data-vp>
           {PLANS.map((p, i) => {
             const price = memberPrice(p.full);
             return (

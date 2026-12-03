@@ -123,3 +123,14 @@
 .ya-img { perspective: 1400px; }
 .ya-ph { --f: clamp(0, calc((var(--vp, 1) - .04) / .36), 1); transform: rotateX(calc((1 - var(--f)) * 26deg)) scale(calc(.82 + var(--f) * .18)); transform-origin: 50% 100%; will-change: transform; box-shadow: 0 calc((1 - var(--f)) * 60px) 80px -40px rgba(40, 20, 10, .45); }
 @media (prefers-reduced-motion: reduce) { .ya-ph { transform: none; } }
+
+/* membership, wide screens: the three plans start as one tidy deck behind the popular plan and fan out as you scroll */
+@media (min-width: 761px) {
+  .plans-fan { --f: clamp(0, calc((var(--vp, 1) - .06) / .3), 1); }
+  .plans-fan .plan { transform: translateX(calc((1 - var(--f)) * var(--dx, 0) * (100% + 16px))) rotate(calc((1 - var(--f)) * var(--dr, 0deg))) scale(calc(.9 + var(--f) * .1)); will-change: transform; }
+  .plans-fan .plan:nth-child(1) { --dx: 1; --dr: -9deg; }
+  .plans-fan .plan:nth-child(3) { --dx: -1; --dr: 9deg; }
+  .plans-fan .plan.feat { z-index: 2; }
+  .plans-fan .plan:not(.feat) > * { opacity: calc(.35 + var(--f) * .65); }
+}
+@media (prefers-reduced-motion: reduce) { .plans-fan .plan { transform: none; } }
