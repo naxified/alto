@@ -1,6 +1,7 @@
 import { CoffeeCard } from "@/components/shared/CoffeeCard";
 import { COFFEES } from "@/data/coffees";
 import type { Coffee } from "@/types/coffee.types";
+import { Split } from "@/components/shared/Split";
 
 /** The other four coffees as coloured cards. */
 export function MoreCoffees({ coffee }: { coffee: Coffee }) {
@@ -10,8 +11,11 @@ export function MoreCoffees({ coffee }: { coffee: Coffee }) {
         <div className="shead">
           <div>
             <p className="ykick">Keep Exploring</p>
-            <h2 id="more-h" className="yd yp-h">
-              More Mountains <em>to Taste</em>
+            <h2 id="more-h" className="yd yp-h" data-in>
+              <Split text="More Mountains" />{" "}
+              <em>
+                <Split text="to Taste" from={2} />
+              </em>
             </h2>
           </div>
         </div>

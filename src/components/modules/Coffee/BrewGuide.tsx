@@ -1,5 +1,6 @@
 import { BREWS } from "@/data/coffeePage";
 import { vars } from "@/lib/cssVars";
+import { Split } from "@/components/shared/Split";
 
 /** Three recipes we dial in on roast day. */
 export function BrewGuide() {
@@ -9,8 +10,11 @@ export function BrewGuide() {
         <div className="shead">
           <div>
             <p className="ykick">Brew Guide</p>
-            <h2 id="brew-h" className="yd yp-h">
-              Brew It <em>Like We Do</em>
+            <h2 id="brew-h" className="yd yp-h" data-in>
+              <Split text="Brew It" />{" "}
+              <em>
+                <Split text="Like We Do" from={2} />
+              </em>
             </h2>
           </div>
           <div className="shead-side">
