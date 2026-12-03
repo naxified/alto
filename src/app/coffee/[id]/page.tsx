@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { COFFEE_BY_ID, COFFEES, isCoffeeId } from "@/data/coffees";
 import { Gallery } from "@/components/modules/Coffee/Gallery";
 import { BuyBox } from "@/components/modules/Coffee/BuyBox";
+import { OriginBand } from "@/components/modules/Coffee/OriginBand";
 
 export function generateStaticParams() {
   return COFFEES.map((c) => ({ id: c.id }));
@@ -38,6 +39,7 @@ export default async function CoffeePage({ params }: PageProps<"/coffee/[id]">) 
           </div>
         </div>
       </div>
+      <OriginBand coffee={p} />
     </div>
   );
 }

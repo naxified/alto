@@ -1,0 +1,38 @@
+import type { Coffee } from "@/types/coffee.types";
+
+/** A dark band with the farm facts: altitude, producer, region, variety, process and harvest. */
+export function OriginBand({ coffee: p }: { coffee: Coffee }) {
+  const facts = [
+    ["Altitude", p.altLabel],
+    ["Producer", p.producer],
+    ["Region", p.region],
+    ["Variety", p.variety],
+    ["Process", p.process],
+    ["Harvest", p.harvest],
+  ];
+  return (
+    <section className="facts-band" aria-labelledby="fx-h">
+      <div className="wrap">
+        <div className="shead" style={{ marginBottom: 0 }}>
+          <div>
+            <p className="ykick ykick-l">The Origin</p>
+            <h2 id="fx-h" className="yd yp-h">
+              Where {p.name} <em>Comes From</em>
+            </h2>
+          </div>
+          <div className="shead-side">
+            <p style={{ color: "rgba(255,255,255,.7)" }}>{p.desc}</p>
+          </div>
+        </div>
+        <dl className="fgrid">
+          {facts.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
