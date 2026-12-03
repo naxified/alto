@@ -1,0 +1,4 @@
+/* Phone fixes on top of the Alto design: overflow, beans over text, carousels. */
+
+/* product grid columns may shrink below their content on narrow phones */
+.pp-grid > * { min-width: 0; }
