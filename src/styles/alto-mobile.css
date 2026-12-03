@@ -20,3 +20,11 @@
   .yf-grid { scroll-padding-inline: 20px; padding-inline: 20px; overscroll-behavior-x: contain; }
   .yf-grid::after { content: ""; flex: 0 0 8px; }
 }
+
+@media (max-width: 760px) {
+  /* journal: a swipe row instead of three tall cards stacked down the page */
+  .yj-grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .yj-grid::-webkit-scrollbar { display: none; }
+  .yj-grid::after { content: ""; flex: 0 0 6px; }
+  .yj-c { flex: 0 0 82%; scroll-snap-align: start; }
+}
