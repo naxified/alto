@@ -93,4 +93,4 @@
 @media (prefers-reduced-motion: reduce) { .mx-letters > * { transform: none; } }
 
 /* count-up numbers keep the size and colour of the label they sit in */
-.mx-count, .mx-count > span { font: inherit; color: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; }
+.a b .mx-count, .a b .mx-count > span, .a dd .mx-count, .a dd .mx-count > span { font: inherit; color: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; }
