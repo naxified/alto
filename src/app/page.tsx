@@ -3,6 +3,7 @@ import { RangeStory } from "@/components/modules/Home/RangeStory";
 import { Marquee } from "@/components/modules/Home/Marquee";
 import { WhyAltitude } from "@/components/modules/Home/WhyAltitude";
 import { FarmToCup } from "@/components/modules/Home/FarmToCup";
+import { Membership } from "@/components/modules/Home/Membership";
 
 export default function HomePage() {
   return (
@@ -12,6 +13,7 @@ export default function HomePage() {
       <Marquee />
       <WhyAltitude />
       <FarmToCup />
+      <Membership />
     </div>
   );
 }
