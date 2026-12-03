@@ -6,6 +6,7 @@ import { COFFEE_BY_ID } from "@/data/coffees";
 import { RANGE } from "@/data/home";
 import { bean } from "@/data/media";
 import { CHAPTERS, ease, keyframes, seg, STORY_BEANS } from "./storyMotion";
+import { Split } from "@/components/shared/Split";
 
 const STEPS = [
   {
@@ -182,8 +183,11 @@ export function RangeStory() {
       <div className="ys-stage">
         <div className="ys-head yw">
           <p className="ykick">The Range</p>
-          <h2 id="ys-h" className="yd ys-h">
-            Four Mountains. <em>One Obsession.</em>
+          <h2 id="ys-h" className="yd ys-h" data-in>
+            <Split text="Four Mountains." />{" "}
+            <em>
+              <Split text="One Obsession." from={2} />
+            </em>
           </h2>
         </div>
         <ol className="ys-steps">
