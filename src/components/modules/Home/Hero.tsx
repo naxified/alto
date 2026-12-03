@@ -3,6 +3,7 @@ import { vars } from "@/lib/cssVars";
 import { FloatingBeans } from "./FloatingBeans";
 import { HeroActions } from "./HeroActions";
 import { HeroProof } from "./HeroProof";
+import { HeroStage } from "./HeroStage";
 import { HeroTrust } from "./HeroTrust";
 import { Topo } from "./Topo";
 
@@ -33,6 +34,7 @@ export function Hero() {
           <HeroTrust />
           <HeroActions />
         </div>
+        <HeroStage />
       </div>
       <HeroProof />
       <Torn edge={0} />
