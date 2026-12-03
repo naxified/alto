@@ -7,3 +7,10 @@
   /* hero: keep beans off the headline, copy and buttons; leave the ones around the bags */
   .yh-beans .yb:nth-child(1), .yh-beans .yb:nth-child(3), .yh-beans .yb:nth-child(5), .yh-beans .yb:nth-child(7) { display: none; }
 }
+
+@media (max-width: 760px) {
+  /* range story: a soft paper wash under each chapter so falling beans never cover the words */
+  .ys-t { isolation: isolate; }
+  .ys-t::before { content: ""; position: absolute; inset: -28px -20px -16px; z-index: -1; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 36px); }
+  .ys-bean img { transform: scale(.72); }
+}
