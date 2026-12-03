@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COFFEE_BY_ID, COFFEES, isCoffeeId } from "@/data/coffees";
 import { Gallery } from "@/components/modules/Coffee/Gallery";
+import { BuyBox } from "@/components/modules/Coffee/BuyBox";
 
 export function generateStaticParams() {
   return COFFEES.map((c) => ({ id: c.id }));
@@ -33,6 +34,7 @@ export default async function CoffeePage({ params }: PageProps<"/coffee/[id]">) 
           </nav>
           <div className="pp-grid">
             <Gallery key={p.id} coffee={p} />
+            <BuyBox key={p.id} coffee={p} />
           </div>
         </div>
       </div>
