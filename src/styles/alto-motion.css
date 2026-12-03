@@ -118,3 +118,8 @@
   .yf-track { flex: 1; height: 3px; border-radius: 3px; background: var(--paper); overflow: hidden; }
   .yf-track i { display: block; height: 100%; background: var(--esp); transform-origin: left; scale: var(--k) 1; }
 }
+
+/* farmer photo: arrives tipped back in 3D and lies flat as it reaches the middle of the screen */
+.ya-img { perspective: 1400px; }
+.ya-ph { --f: clamp(0, calc((var(--vp, 1) - .04) / .36), 1); transform: rotateX(calc((1 - var(--f)) * 26deg)) scale(calc(.82 + var(--f) * .18)); transform-origin: 50% 100%; will-change: transform; box-shadow: 0 calc((1 - var(--f)) * 60px) 80px -40px rgba(40, 20, 10, .45); }
+@media (prefers-reduced-motion: reduce) { .ya-ph { transform: none; } }
