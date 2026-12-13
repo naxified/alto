@@ -166,3 +166,12 @@
 }
 .yme .plan.feat .plan-ghost { top: 84px; background-image: linear-gradient(160deg, rgba(61, 35, 25, .26), rgba(255, 255, 255, .22) 55%, rgba(61, 35, 25, .12)); -webkit-text-stroke-color: rgba(61, 35, 25, .22); }
 @media (prefers-reduced-motion: reduce) { .yme .plan-bag, .plan-ghost { translate: none; rotate: none; } }
+
+/* journal, wide screens: the three cards climb in a wave as the section scrolls up,
+   the outer ones starting lower and leaning in, so they line up together near the middle of the screen */
+@media (min-width: 761px) {
+  .yj-grid { --f: clamp(0, calc((var(--vp, 1) - .02) / .42), 1); }
+  .yj-grid .yj-c { --lift: calc((1 - var(--f)) * (70px + var(--i) * 90px)); translate: 0 var(--lift); rotate: z calc((1 - var(--f)) * (var(--i) - 1) * 4deg); }
+  .yj-grid .yj-c .yj-img { border-radius: calc(30px + (1 - var(--f)) * 70px); }
+}
+@media (prefers-reduced-motion: reduce) { .yj-grid .yj-c { translate: none; rotate: none; } }

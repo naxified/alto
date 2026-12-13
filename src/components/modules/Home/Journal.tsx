@@ -29,7 +29,7 @@ export function Journal() {
           All Articles <Icon name="arrow" small />
         </a>
       </div>
-      <div className="yj-grid yw">
+      <div className="yj-grid yw" data-vp>
         {POSTS.map((j, i) => (
           <a key={j.title} className="yj-c mx-card" data-in href="#" style={vars({ "--i": i })} onClick={soon}>
             <div className="yj-img mx-unveil" data-in data-vp style={vars({ "--i": i })}>
