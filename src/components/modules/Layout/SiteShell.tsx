@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useReveal } from "@/hooks/useReveal";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { useTilt } from "@/hooks/useTilt";
 import { useViewProgress } from "@/hooks/useViewProgress";
 import { CartDrawer } from "./CartDrawer";
@@ -12,6 +13,7 @@ import { StoreProvider } from "./StoreProvider";
 import { Toast } from "./Toast";
 
 function Reveal() {
+  useSmoothScroll();
   useReveal();
   useViewProgress();
   useTilt();
