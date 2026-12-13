@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { vars } from "@/lib/cssVars";
 import { Icon } from "@/components/shared/Icon";
+import { PaymentIcons } from "@/components/shared/PaymentIcons";
 import { COFFEES } from "@/data/coffees";
 
 const HELP: [string, string][] = [
@@ -10,7 +11,6 @@ const HELP: [string, string][] = [
   ["Brew guides", "/#journal"],
   ["Contact us", "#"],
 ];
-const PAY = ["VISA", "MC", "AMEX", "PayPal", "Apple Pay", "Shop Pay"];
 
 export function Footer() {
   return (
@@ -85,11 +85,7 @@ export function Footer() {
             <a href="#">Terms</a>
             <a href="#">Accessibility</a>
           </nav>
-          <div className="pay" aria-label="Accepted payments">
-            {PAY.map((p) => (
-              <span key={p}>{p}</span>
-            ))}
-          </div>
+          <PaymentIcons />
         </div>
         <p className="concept">Design concept by Naxified. Alto is a fictional brand; products, prices and reviews are sample content.</p>
       </div>
