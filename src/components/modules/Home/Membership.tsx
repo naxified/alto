@@ -40,18 +40,19 @@ export function Membership() {
             </div>
           </div>
         </div>
-        <div className="plans plans-fan" data-vp>
+        <div className="plans" data-vp>
           {PLANS.map((p, i) => {
             const price = memberPrice(p.full);
             return (
-              <div key={p.id} className={`plan ${p.feat ? "feat" : ""} mx-card`} data-in style={vars({ "--i": i, "--len": p.name.length })}>
+              <div key={p.id} className={`plan ${p.feat ? "feat" : ""}`} style={vars({ "--i": i, "--len": p.name.length })}>
                 {p.feat && <span className="plan-tag">Most popular</span>}
-                <span className="plan-ghost" aria-hidden="true">
-                  {p.name}
-                </span>
-                <img className="plan-bag" src={COFFEE_BY_ID[p.start].img.cut} alt="" loading="lazy" />
-                <h3 className="yd">{p.name}</h3>
-                <p>{p.desc}</p>
+                <div className="plan-top">
+                  <span className="plan-ghost" aria-hidden="true">
+                    {p.name}
+                  </span>
+                  <img className="plan-bag" src={COFFEE_BY_ID[p.start].img.cut} alt="" loading="lazy" />
+                </div>
+                <h3 className="sr">{p.name}</h3>
                 <div className="plan-price">
                   <b className="yd">{money2(price)}</b>
                   <s>{money2(p.full)}</s>
