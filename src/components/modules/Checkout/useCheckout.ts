@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { placeOrder } from "@/app/checkout/_action";
 import { toSyncLines } from "@/lib/cartLines";
+import { scrollPageTop } from "@/lib/smoothScroll";
 import type { CartLine } from "@/types/cart.types";
 import type { Order } from "@/types/order.types";
 import { checkoutSchema } from "@/zod/checkout.validation";
@@ -37,7 +38,7 @@ export function useCheckout(cart: CartLine[], code: string | null, onPlaced: () 
       if (!res.success) return setError(res.message);
       onPlaced();
       setPlaced(res.data);
-      window.scrollTo({ top: 0 });
+      scrollPageTop();
     });
   };
 
