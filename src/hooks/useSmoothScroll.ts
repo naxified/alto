@@ -18,6 +18,8 @@ export function useSmoothScroll() {
       wheelMultiplier: 1,
       allowNestedScroll: true,
       stopInertiaOnNavigate: true,
+      // in-page links such as "Shop the range" and the star rating glide to their section, clear of the fixed header
+      anchors: { offset: -76 },
     });
     setSmoothScroll(lenis);
     return () => {
