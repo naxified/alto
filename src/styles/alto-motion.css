@@ -167,11 +167,15 @@
 .yme .plan.feat .plan-ghost { background-image: linear-gradient(160deg, rgba(61, 35, 25, .26), rgba(255, 255, 255, .22) 55%, rgba(61, 35, 25, .12)); -webkit-text-stroke-color: rgba(61, 35, 25, .22); }
 @media (prefers-reduced-motion: reduce) { .yme .plan-bag, .plan-ghost { translate: none; rotate: none; } }
 
-/* journal, wide screens: the three cards climb in a wave as the section scrolls up,
-   the outer ones starting lower and leaning in, so they line up together near the middle of the screen */
+/* journal, wide screens: each photo opens like a curtain from a narrow slit as the section scrolls up,
+   the picture settling from a close zoom while the title rises under it; the cards follow one after another */
 @media (min-width: 761px) {
-  .yj-grid { --f: clamp(0, calc((var(--vp, 1) - .02) / .42), 1); }
-  .yj-grid .yj-c { --lift: calc((1 - var(--f)) * (70px + var(--i) * 90px)); translate: 0 var(--lift); rotate: z calc((1 - var(--f)) * (var(--i) - 1) * 4deg); }
-  .yj-grid .yj-c .yj-img { border-radius: calc(30px + (1 - var(--f)) * 70px); }
+  .yj-grid { --f: calc((var(--vp, 1) - .04) / .34); }
+  .yj-grid .yj-c { --o: clamp(0, calc(var(--f) * 1.5 - var(--i) * .25), 1); }
+  .yj-grid .yj-c.mx-card.in { animation: none; }
+  .yj-grid .yj-c[data-in]:not(.in) { opacity: 1; }
+  .yj-grid .yj-img.mx-unveil { clip-path: inset(calc((1 - var(--o)) * 10%) calc((1 - var(--o)) * 38%) round 30px); transition: none; }
+  .yj-grid .yj-img.mx-unveil .mx-par { scale: calc(1.12 + (1 - var(--o)) * .45); transition: none; }
+  .yj-grid .yj-c .yj-tag { opacity: clamp(0, calc(var(--o) * 3 - 2), 1); }
+  .yj-grid .yj-row, .yj-grid .yj-time { opacity: clamp(0, calc(var(--o) * 2 - 1), 1); translate: 0 calc((1 - var(--o)) * 36px); }
 }
-@media (prefers-reduced-motion: reduce) { .yj-grid .yj-c { translate: none; rotate: none; } }
