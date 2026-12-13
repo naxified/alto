@@ -44,8 +44,11 @@ export function Membership() {
           {PLANS.map((p, i) => {
             const price = memberPrice(p.full);
             return (
-              <div key={p.id} className={`plan ${p.feat ? "feat" : ""} mx-card`} data-in data-tilt style={vars({ "--i": i })}>
+              <div key={p.id} className={`plan ${p.feat ? "feat" : ""} mx-card`} data-in data-tilt style={vars({ "--i": i, "--len": p.name.length })}>
                 {p.feat && <span className="plan-tag">Most popular</span>}
+                <span className="plan-ghost" aria-hidden="true">
+                  {p.name}
+                </span>
                 <img className="plan-bag" src={COFFEE_BY_ID[p.start].img.cut} alt="" loading="lazy" />
                 <h3 className="yd">{p.name}</h3>
                 <p>{p.desc}</p>
