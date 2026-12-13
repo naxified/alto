@@ -179,3 +179,12 @@
   .yj-grid .yj-c .yj-tag { opacity: clamp(0, calc(var(--o) * 3 - 2), 1); }
   .yj-grid .yj-row, .yj-grid .yj-time { opacity: clamp(0, calc(var(--o) * 2 - 1), 1); translate: 0 calc((1 - var(--o)) * 36px); }
 }
+
+/* membership hover: no tilt or glare, the plan just lifts a little, its edge warms and the glassy name brightens */
+@media (hover: hover) {
+  .yme .plan { translate: 0 0; transition: translate .5s var(--ease-out), box-shadow .5s var(--ease); }
+  .yme .plan:hover { translate: 0 -8px; box-shadow: inset 0 0 0 1px rgba(255, 182, 29, .45), 0 30px 60px -30px rgba(0, 0, 0, .55); }
+  .yme .plan.feat:hover { box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .6); }
+  .plan-ghost { transition: filter .5s var(--ease); }
+  .yme .plan:hover .plan-ghost { filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .18)) brightness(1.35); }
+}
