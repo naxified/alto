@@ -572,7 +572,7 @@
 .yd em { font-style: normal; color: var(--caramel); }
 .y .ln { padding-bottom: .14em; margin-bottom: -.14em; }
 .ykick { display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; color: var(--caramel); }
-.ykick::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sun); }
+.ykick::before { content: none; }
 .ykick-l { color: var(--sun); }
 .ybtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 30px; border-radius: 999px; background: #fff; color: var(--esp); font-size: 16px; font-weight: 600; white-space: nowrap; transition: background-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease); }
 .ybtn:hover { background: var(--sun); }
