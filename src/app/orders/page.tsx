@@ -20,7 +20,6 @@ export default function OrdersPage({ searchParams }: PageProps<"/orders">) {
       <section className="pg">
         <div className="wrap">
           <div className="pg-head">
-            <p className="ykick">Orders</p>
             <h1 className="yd">Track your order.</h1>
             <p>Enter the order number from your receipt and the email you used. You can cancel any order until it starts roasting on Tuesday.</p>
           </div>

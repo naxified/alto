@@ -38,7 +38,6 @@ export function CheckoutView() {
   return (
     <>
       <div className="pg-head">
-        <p className="ykick">Checkout</p>
         <h1 className="yd">Almost there.</h1>
         <p>Fresh from Tuesday&apos;s roast. Shipping is free over $40 and on every membership delivery.</p>
       </div>
