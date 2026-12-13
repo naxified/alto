@@ -154,17 +154,17 @@
 .yme .plan > .plan-tag { position: absolute; z-index: 2; }
 .yme .plan-bag { translate: calc((1 - var(--g)) * (100cqi - 170px)) 0; rotate: calc((1 - var(--g)) * 14deg); will-change: translate; }
 .plan-ghost {
-  position: absolute; z-index: 0; top: 70px; right: 26px; left: 150px; text-align: right; pointer-events: none;
+  position: absolute; z-index: 0; top: calc(112px - .45em); right: 24px; left: 128px; text-align: right; pointer-events: none;
   font-family: var(--yfont); font-weight: 800; text-transform: uppercase; line-height: .9; white-space: nowrap;
-  font-size: min(112px, calc((100cqi - 180px) / var(--len, 4) * 1.45));
+  font-size: min(118px, calc((100cqi - 152px) / var(--len, 4) * 1.6));
   color: transparent;
-  background: linear-gradient(160deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .06) 60%, rgba(255, 255, 255, .16));
+  background: linear-gradient(160deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .08) 58%, rgba(255, 255, 255, .22));
   -webkit-background-clip: text; background-clip: text;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, .28);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .34);
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .18));
   opacity: var(--g); translate: calc((1 - var(--g)) * 70px) 0; letter-spacing: calc(-0.02em + (1 - var(--g)) * .25em);
 }
-.yme .plan.feat .plan-ghost { top: 84px; background-image: linear-gradient(160deg, rgba(61, 35, 25, .26), rgba(255, 255, 255, .22) 55%, rgba(61, 35, 25, .12)); -webkit-text-stroke-color: rgba(61, 35, 25, .22); }
+.yme .plan.feat .plan-ghost { background-image: linear-gradient(160deg, rgba(61, 35, 25, .26), rgba(255, 255, 255, .22) 55%, rgba(61, 35, 25, .12)); -webkit-text-stroke-color: rgba(61, 35, 25, .22); }
 @media (prefers-reduced-motion: reduce) { .yme .plan-bag, .plan-ghost { translate: none; rotate: none; } }
 
 /* journal, wide screens: the three cards climb in a wave as the section scrolls up,
