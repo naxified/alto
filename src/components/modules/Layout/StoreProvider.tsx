@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { COFFEE_BY_ID } from "@/data/coffees";
 import { addLine, bumpLine, cartCount, cartSubtotal, removeLine } from "@/lib/cartLines";
+import { pauseSmoothScroll } from "@/lib/smoothScroll";
 import { load, save } from "@/lib/storage";
 import type { AddOptions, CartLine } from "@/types/cart.types";
 import type { CoffeeId } from "@/types/coffee.types";
@@ -106,9 +107,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanel(null);
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
+    pauseSmoothScroll(true);
     window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = prev;
+      pauseSmoothScroll(false);
       window.removeEventListener("keydown", onKey);
     };
   }, [panel]);
