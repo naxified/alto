@@ -18,7 +18,6 @@ export function OriginBand({ coffee: p }: { coffee: Coffee }) {
       <div className="wrap">
         <div className="shead" style={{ marginBottom: 0 }}>
           <div>
-            <p className="ykick ykick-l">The Origin</p>
             <h2 id="fx-h" className="yd yp-h" data-in>
               <Split text={`Where ${p.name}`} />{" "}
               <em>

@@ -9,7 +9,6 @@ export function BrewGuide() {
       <div className="wrap">
         <div className="shead">
           <div>
-            <p className="ykick">Brew Guide</p>
             <h2 id="brew-h" className="yd yp-h" data-in>
               <Split text="Brew It" />{" "}
               <em>

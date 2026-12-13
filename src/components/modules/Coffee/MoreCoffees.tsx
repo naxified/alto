@@ -10,7 +10,6 @@ export function MoreCoffees({ coffee }: { coffee: Coffee }) {
       <div className="wrap">
         <div className="shead">
           <div>
-            <p className="ykick">Keep Exploring</p>
             <h2 id="more-h" className="yd yp-h" data-in>
               <Split text="More Mountains" />{" "}
               <em>

@@ -10,7 +10,6 @@ export function CoffeeReviews({ coffee: p }: { coffee: Coffee }) {
       <div className="wrap">
         <div className="shead">
           <div>
-            <p className="ykick">Reviews</p>
             <h2 id="rv-h" className="yd yp-h" data-in>
               <Split text={`${p.rating.toFixed(1)} Out of 5.`} />{" "}
               <em>
