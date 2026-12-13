@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import "@/styles/alto.css";
 import "@/styles/alto-pages.css";
