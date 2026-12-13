@@ -19,7 +19,7 @@ export function SearchPanel() {
   return (
     <>
       <div className="scrim" onClick={close} />
-      <div className="search" role="dialog" aria-modal="true" aria-label="Search">
+      <div className="search" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Search">
         <div className="wrap">
           <div className="s-row">
             <Icon name="search" />

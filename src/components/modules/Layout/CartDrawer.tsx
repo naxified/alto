@@ -36,7 +36,7 @@ export function CartDrawer() {
             <i style={{ width: `${pct}%` }} />
           </div>
         </div>
-        <div className="dr-body">
+        <div className="dr-body" data-lenis-prevent>
           {count === 0 && (
             <div className="empty">
               <b>Nothing here yet</b>

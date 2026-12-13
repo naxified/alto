@@ -11,7 +11,7 @@ export function MobileMenu() {
   const close = () => open(null);
 
   return (
-    <div className="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+    <div className="mnav" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Menu">
       <div className="mnav-top">
         <span className="logo">Alto</span>
         <button className="round" style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,.3)" }} aria-label="Close menu" onClick={close}>
