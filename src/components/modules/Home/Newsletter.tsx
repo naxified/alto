@@ -27,7 +27,6 @@ export function Newsletter() {
       <Torn edge={2} top />
       <FloatingBeans set="band" />
       <div className="yw yn-in">
-        <p className="ykick ykick-l">The Alto List</p>
         <h2 id="nl-h" className="yd yn-h" data-in>
           <em>
             <Split text="Start Higher." />

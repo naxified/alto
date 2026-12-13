@@ -182,7 +182,6 @@ export function RangeStory() {
     <section ref={ref} className="ys" id="range" aria-labelledby="ys-h">
       <div className="ys-stage">
         <div className="ys-head yw">
-          <p className="ykick">The Range</p>
           <h2 id="ys-h" className="yd ys-h" data-in>
             <Split text="Four Mountains." />{" "}
             <em>

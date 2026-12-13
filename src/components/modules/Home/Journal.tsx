@@ -18,7 +18,6 @@ export function Journal() {
     <section className="yj" id="journal" aria-labelledby="jr-h">
       <div className="yf-head yw">
         <div className="rv">
-          <p className="ykick">Journal</p>
           <h2 id="jr-h" className="yd yf-h" data-in>
             <Split text="Brew Like" />{" "}
             <em>

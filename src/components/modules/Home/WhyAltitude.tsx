@@ -24,7 +24,6 @@ export function WhyAltitude() {
         <figcaption>Harvest season, high in the mountains</figcaption>
       </figure>
       <div className="ya-body">
-        <p className="ykick rv">Why Altitude</p>
         <h2 id="ya-h" className="yd ya-h" data-in>
           <Split text="Thin Air Makes" />{" "}
           <em>

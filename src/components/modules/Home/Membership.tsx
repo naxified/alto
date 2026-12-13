@@ -22,7 +22,6 @@ export function Membership() {
       <div className="yw">
         <div className="shead">
           <div className="rv">
-            <p className="ykick ykick-l">The Alto Membership</p>
             <h2 id="mem-h" className="yd yme-h" data-in>
               <Split text="Never Run Out" />{" "}
               <em>

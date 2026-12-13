@@ -18,7 +18,6 @@ export function MemberReviews() {
   return (
     <section className="yq" aria-label="What members say">
       <div className="yw yq-in">
-        <p className="ykick">What Members Say</p>
         <span className="yq-stars" aria-label="5 out of 5 stars">
           <i />
           <i />

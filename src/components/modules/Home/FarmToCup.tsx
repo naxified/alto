@@ -10,7 +10,6 @@ export function FarmToCup() {
       <div className="yf-stick">
         <div className="yf-head yw">
           <div className="rv">
-            <p className="ykick">From Farm to Cup</p>
             <h2 id="yf-h" className="yd yf-h" data-in>
               <Split text="Months on the Mountain." />{" "}
               <em>
